@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .tabs button[aria-selected=true]{opacity:1;border-color:#fff}
 </style>
 <header class="top"><div class="wrap">
-<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 23:49</span></div>
+<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 23:56</span></div>
 <h1 id="title">Programme Dalton</h1>
 <div class="sub" id="sub">Chargement de ta séance</div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
@@ -4704,8 +4704,8 @@ function strength(){
  const L=list();const s=stats();
  const rows=L.map((d,i)=>{const v=view(d);const n=v.sets.length,o=v.sets.filter(z=>z.ok).length;
   return `<div class="exr${o===n?' fin':''}">${thumb(v.V.a,EQ(v.V))}<button class="exn" data-act="mopen" data-i="${i}"><small>${G[d.g]}</small><b>${esc(d.n)}</b><span>${esc(v.V.n)} · ${esc(v.rx)}${v.cd?' · '+fcz(d.cd.z):' '+esc(v.u)}</span>${v.cd?`<em class="tg">Objectif : ${v.tg.first?'FC '+fcz(d.cd.z):v.tg.r+' '+esc(v.u)}</em>`:v.tg.first?'':`<em class="tg">Objectif : ${v.V.nk?'':num(v.tg.kg)+' kg × '}${v.tg.r}</em>`}</button><span class="cnt">${o}/${n}</span><div class="ord"><button data-act="mv" data-id="${d.id}" data-d="-1" aria-label="Monter"${i===0?' disabled':''}>↑</button><button data-act="mv" data-id="${d.id}" data-d="1" aria-label="Descendre"${i===L.length-1?' disabled':''}>↓</button><button data-act="rm" data-id="${d.id}" class="${st.arm===d.id?'arm':''}" aria-label="Retirer de la séance">${st.arm===d.id?'Retirer ?':'✕'}</button></div></div>`}).join('');
- return `<section class="card">${dateRow()}<div class="sum"><div><b>${s.ok} / ${s.tot}</b>séries faites</div><div><b>${num(Math.round(s.vol))}</b>kg soulevés</div><div><b>≈ ${s.min} min</b>durée estimée</div></div>
- <button class="pri wide" data-act="mopen">▶ ${s.tot&&s.ok>=s.tot?'Revoir la séance':s.ok?'Reprendre la séance':'Lancer la séance'}</button>${s.ok?resetBtn('wide'):''}</section>
+ return `<section class="card">${dateRow()}${s.ok?`<div class="row" style="margin:8px 0 0">${resetBtn()}</div>`:''}<div class="sum"><div><b>${s.ok} / ${s.tot}</b>séries faites</div><div><b>${num(Math.round(s.vol))}</b>kg soulevés</div><div><b>≈ ${s.min} min</b>durée estimée</div></div>
+ <button class="pri wide" data-act="mopen">▶ ${s.tot&&s.ok>=s.tot?'Revoir la séance':s.ok?'Reprendre la séance':'Lancer la séance'}</button></section>
  <section class="card${st.ed?' ed':''}"><div class="lh"><h3>${L.length} exercices</h3>${L.length?`<button class="lnk" data-act="ed" aria-pressed="${st.ed?'true':'false'}">${st.ed?'Terminé':'Modifier'}</button>`:''}</div><p class="mut" style="font-size:13px;margin:0 0 4px">${st.ed?'Les flèches changent l\'ordre, ✕ retire l\'exercice de ce jour (ton historique reste).':'Touche un exercice pour l\'ouvrir.'}</p>${rows||'<p class="mut">Aucun exercice. Ajoutes-en un.</p>'}<button class="lnk wide" data-act="pick">+ Ajouter un exercice</button></section>`+noteCard(sess());
 }
 function noteCard(s){return `<section class="card"><h3>Notes de séance</h3><textarea data-f="note" placeholder="Douleurs, énergie, ce que tu veux changer la prochaine fois">${esc(s&&s.note)}</textarea></section>`}
@@ -4785,7 +4785,7 @@ function renderMode(){
  if(!md)return;const L=list();const box=$('#modeIn');
  if(!L.length){box.innerHTML=`<div class="mtop"><button class="lnk" data-act="mclose">✕ Fermer</button></div><p>Aucun exercice dans cette séance.</p><button class="pri wide" data-act="pick">+ Ajouter un exercice</button>`;return}
  md.i=Math.max(0,Math.min(md.i,L.length-1));const s=stats();
- const top=`<div class="mtop"><button class="lnk" data-act="mclose">✕ Quitter</button><span><b>${md.ph==='end'?'Terminé':'Exercice '+(md.i+1)+' / '+L.length}</b></span><span class="sp"></span><span class="mut" id="mEl">${mmss((Date.now()-md.t0)/1000)}</span><button class="lnk" data-act="pick">+ Exercice</button></div><div class="tbar"><i style="width:${s.tot?s.ok/s.tot*100:0}%"></i></div>`;
+ const top=`<div class="mtop"><button class="lnk" data-act="mclose">✕ Quitter</button><button class="lnk" data-act="sreset" aria-label="Remettre la séance à zéro" title="Remettre la séance à zéro">↺</button><span><b>${md.ph==='end'?'Terminé':'Exercice '+(md.i+1)+' / '+L.length}</b></span><span class="sp"></span><span class="mut" id="mEl">${mmss((Date.now()-md.t0)/1000)}</span><button class="lnk" data-act="pick">+ Exercice</button></div>${st.rarm===sk()?`<div class="row" style="margin:6px 0"><span class="mut" style="flex:1">Effacer toutes les séries de ce jour ?</span><button class="lnk arm" data-act="sreset">Oui, remettre à zéro</button><button class="lnk" data-act="rarmx">Annuler</button></div>`:''}<div class="tbar"><i style="width:${s.tot?s.ok/s.tot*100:0}%"></i></div>`;
  if(md.ph==='end'){box.innerHTML=top+`<h2 class="mh">Séance terminée</h2><div class="sum"><div><b>${s.ok} / ${s.tot}</b>séries faites</div><div><b>${num(Math.round(s.vol))}</b>kg soulevés</div><div><b>${mmss((Date.now()-md.t0)/1000)}</b>durée</div></div>${(()=>{const P=prsOf();return P.length?`<h3 style="margin-top:14px">${P.length} record${P.length>1?'s':''} battu${P.length>1?'s':''}</h3><div class="prs">${P.map(z=>`<div><b>${esc(z.n)}</b>${z.t}</div>`).join('')}</div>`:''})()}<p class="mut">Tout est sauvegardé. Note ton ressenti dans les notes de séance.</p><button class="pri wide" data-act="mclose">Fermer</button><button class="lnk wide" data-act="pick">+ Ajouter un exercice</button>${resetBtn('wide')}`;return}
  if(md.ph==='rest'){
   const nd=L[md.after];let nx='';
@@ -4809,7 +4809,7 @@ function renderMode(){
  ${vizBlock(def,v)}<details class="techd"${anyOk?'':' open'}><summary>Technique et muscles</summary>${techHTML(V.a,V)}</details>
  ${done?`<div class="dl">${done}</div>`:''}
  <div class="row"><button class="lnk" data-act="mfirst"${md.i===0?' disabled':''}>⏮ Début</button><button class="lnk" data-act="mprev"${md.i===0?' disabled':''}>← Précédent</button><button class="lnk" data-act="add" data-ex="${def.id}">+ Série</button><button class="lnk" data-act="del" data-ex="${def.id}">− Série</button><button class="lnk" data-act="mnext">${md.i<L.length-1?'Suivant →':'Fin'}</button></div>
- <div class="row"><span class="mut">Repos entre les séries</span><span class="sp"></span><div class="step restset"><button data-act="rs-" data-ex="${def.id}" aria-label="moins de repos">−</button><input value="${mmss(v.rest)}" disabled aria-label="Temps de repos"><button data-act="rs+" data-ex="${def.id}" aria-label="plus de repos">+</button></div></div><div class="row">${resetBtn()}</div>`+bar;
+ <div class="row"><span class="mut">Repos entre les séries</span><span class="sp"></span><div class="step restset"><button data-act="rs-" data-ex="${def.id}" aria-label="moins de repos">−</button><input value="${mmss(v.rest)}" disabled aria-label="Temps de repos"><button data-act="rs+" data-ex="${def.id}" aria-label="plus de repos">+</button></div></div>`+bar;
 }
 /* ---------- ajout d'exercices ---------- */
 const pk={g:'ab',open:false,mode:'ex',cc:null};
@@ -5007,6 +5007,7 @@ document.addEventListener('click',e=>{
   md.after=more?md.i:md.i+1;md.ph='rest';restStart(s.rest,def.n);render();$('#mode').scrollTop=0;return}
  if(a==='rir'){const s=mat(exOf(b));const z=s.sets[j];if(z){const n=+b.dataset.n;z.rir=z.rir===n?null:n;save(sk());renderMode()}return}
  if(a==='sreset'){if(st.rarm!==sk()){st.rarm=sk();md?renderMode():render();return}st.rarm=null;docs[sk()]={date:st.date,day:dk(),ex:{}};save(sk());try{localStorage.removeItem('dalton-cdt')}catch(e){}clearInterval(rs.id);rs.end=0;$('#rest').classList.remove('on');if(md){md.i=0;md.ph='work';md.t0=Date.now();md.cdt=null;renderMode();$('#mode').scrollTop=0}render();toast('Séance remise à zéro');return}
+ if(a==='rarmx'){st.rarm=null;md?renderMode():render();return}
  if(a==='unok'){const s=mat(exOf(b));s.sets[j].ok=false;save(sk());render();return}
  if(a==='pick'){pk.mode='ex';openPick();return}
  if(a==='pclose'){closePick();return}
@@ -5196,6 +5197,7 @@ td input,.form input,.date,.step{background:light-dark(rgba(0,0,0,.045),rgba(255
 /* commandes du minuteur de circuit toujours visibles, au-dessus de la barre d'onglets */
 #timer .tctl{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;margin:8px -8px 0;padding:8px;border-radius:999px;background:var(--gl2,var(--bg));-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--gb,var(--line));box-shadow:var(--gs,none);flex-wrap:nowrap}
 #timer .tctl button{white-space:nowrap}
+.lnk.arm{background:linear-gradient(135deg,var(--acc,#ff6a3d),var(--acc2,#ff2d55))!important;color:#fff!important;border-color:transparent!important;font-weight:700}
 @media (max-height:700px){#timer .vizm{grid-template-columns:140px 100px;justify-content:center}#timer .clock{padding:0}#timer .clock .big{font-size:68px!important}#timer .lbl{font-size:18px}}
 </style>
 <script>
