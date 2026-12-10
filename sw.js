@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
     try {
       const res = await fetch(nav ? r.url : r, nav ? { cache: 'no-cache', credentials: 'same-origin' } : undefined);
       const out = await clean(res);
-      if (out.ok) { const cp = out.clone(); caches.open(C).then(c => c.put(nav ? 'index.html' : r, cp)); }
+      if (out.ok) { const cp = out.clone(); caches.open(C).then(c => c.put(nav ? (u.pathname.endsWith('/') ? 'index.html' : u.origin + u.pathname) : r, cp)); }
       return out;
     } catch (err) {
       const m = (await caches.match(r, { ignoreSearch: true })) || (nav ? await caches.match('index.html') : null);
