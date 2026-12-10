@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .tabs button[aria-selected=true]{opacity:1;border-color:#fff}
 </style>
 <header class="top"><div class="wrap">
-<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span></div>
+<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 21:48</span></div>
 <h1 id="title">Programme Dalton</h1>
 <div class="sub" id="sub">Chargement de ta séance</div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
@@ -4509,7 +4509,7 @@ const LIB=[
 {id:'ram',g:'ca',n:'Rameur',u:'m',cd:{min:[5,6,8,6],z:[.7,.8]},rx:['1×0','1×0','1×0','1×0'],v:[vv('M','Rameur','Allure soutenue : jambes, puis buste, puis bras. Note la distance affichée à la fin.',0,'rower',{nk:1})]},
 {id:'le',g:'ja',n:'Cuisses',rx:ACC,v:[vv('M','Leg extension','Contrôle la descente, verrouille 1 s en haut.',2,'legext',{de:''}),vv('M','Leg curl assis','Talons vers les fessiers, sans décoller le bassin.',2,'legcurl',{de:''}),vv('K','Swing kettlebell','La poussée vient des hanches, pas des bras.',2,'swing',{u:'reps'})]}];
 const LIBI={};LIB.forEach(e=>LIBI[e.id]=e);
-const DEF={A:['dc','tr','di','ro','ec','cu','tx','fw','vel','ram'],B:['sdt','sq','dp','fe','dm','pa','fin','vel','ram']};
+const DEF={A:['vel','dc','tr','di','ro','ec','cu','tx','fw','ram'],B:['vel','sdt','sq','dp','fe','dm','pa','fin','ram']};
 /* Cardio machine : durée fixe par phase, objectif en kcal (vélo) ou en mètres (rameur), zone de FC par la formule de Tanaka (FCmax = 208 − 0,7 × âge). */
 const AGE=36,FCM=Math.round(208-.7*AGE);
 const fcz=z=>Math.round(FCM*z[0])+'-'+Math.round(FCM*z[1])+' bpm';
@@ -4542,7 +4542,7 @@ const LS='dalton-v1';
 let docs={};try{docs=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){docs={}}
 let col=null;const qq={},tmo={};
 const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(docs))}catch(e){}};
-const setSync=t=>{$('#sync').textContent=t};
+const setSync=t=>{$('#sync').textContent=t+' · v. '+$('#ver').textContent};
 function push(k){if(!col||!docs[k])return;qq[k]=(qq[k]||Promise.resolve()).then(()=>col.doc(k).set(JSON.parse(JSON.stringify(docs[k])))).then(()=>setSync('Sauvegardé')).catch(()=>setSync('Sauvegarde locale seulement'))}
 function save(k){const d=docs[k];if(!d)return;d.k=k;d.at=Date.now();keep();if(col){setSync('Sauvegarde…');clearTimeout(tmo[k]);tmo[k]=setTimeout(()=>push(k),500)}}
 async function connect(){
@@ -4581,9 +4581,13 @@ const msess=()=>docs[sk()]||(docs[sk()]={date:st.date,day:dk(),ex:{}});
 function customs(){return((docs.custom&&docs.custom.list)||[]).map(c=>({id:c.id,g:c.g,n:c.n,rx:ACC,perso:1,v:[vv(c.t,c.n,'Exercice perso.',STEP[c.t]||2.5,GA[c.g]||'stand',c.t==='C'?{lest:1}:{})]}))}
 const allEx=()=>[...LIB,...customs()];
 const exDef=id=>LIBI[id]||customs().find(c=>c.id===id);
-const plan=()=>(docs.plan&&docs.plan[dk()])||DEF[dk()]||[];
+const cdFix=(k,P)=>(k==='A'||k==='B')?['vel',...P.filter(i=>i!=='vel'&&i!=='ram'),'ram']:P;
+const plan=()=>cdFix(dk(),(docs.plan&&docs.plan[dk()])||DEF[dk()]||[]);
 const list=()=>plan().map(exDef).filter(Boolean);
-function ensurePlan(){docs.plan=docs.plan||{};const k=dk();if(!docs.plan[k])docs.plan[k]=[...(DEF[k]||[])];return docs.plan[k]}
+function ensurePlan(){docs.plan=docs.plan||{};const k=dk();if(!docs.plan[k])docs.plan[k]=[...(DEF[k]||[])];const P=docs.plan[k];
+ /* Salle A et B : toujours vélo en premier et rameur en dernier */
+ if(k==='A'||k==='B'){const mid=P.filter(i=>i!=='vel'&&i!=='ram');const want=['vel',...mid,'ram'];if(want.join()!==P.join()){P.length=0;P.push(...want)}}
+ return P}
 function prev(id,vi){let b=null;for(const k in docs){if(k.slice(0,2)!=='s_')continue;const d=docs[k];if(!d.date||d.date>=st.date)continue;const e=d.ex&&d.ex[id];if(!e||e.v!==vi||!e.sets)continue;const ok=e.sets.filter(z=>z.ok);if(ok.length&&(!b||d.date>b.date))b={date:d.date,sets:ok}}return b}
 function pref(id){let b=null;for(const k in docs){if(k.slice(0,2)!=='s_'||k===sk())continue;const d=docs[k];const e=d.ex&&d.ex[id];if(e&&e.v!=null&&d.date<=st.date&&(!b||d.date>b.date))b={date:d.date,v:e.v}}return b?b.v:0}
 function hist(id,vi){const out=[];for(const k in docs){if(k.slice(0,2)!=='s_')continue;const d=docs[k];if(!d.date||d.date>=st.date)continue;const e=d.ex&&d.ex[id];if(!e||e.v!==vi||!e.sets)continue;const ok=e.sets.filter(z=>z.ok);if(ok.length)out.push({date:d.date,sets:ok})}return out.sort((a,b)=>b.date.localeCompare(a.date))}
@@ -4927,7 +4931,7 @@ html,body{background:var(--page)}
 .anim3,.thumb{border-color:light-dark(var(--line),#2a2c31)}
 .mode,.sheet{background:var(--page)}
 </style>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
 <style id="theme-suisse">
 /* ---- Thème Suisse : grille, Archivo, un seul accent orange. Surcouche CSS, aucune modif du JS ni des animations ---- */
 :root{--bg:light-dark(#ffffff,#000000);--page:var(--bg);--card:transparent;--ink:light-dark(#000000,#ffffff);--mut:light-dark(#5c5c5c,#a6a6a6);--line:light-dark(#d9d9d9,#2e2e2e);--rule:light-dark(#000000,#ffffff);--red:light-dark(#ff4f00,#ff5a1f);--redk:light-dark(#c23b00,#ff7a45);--ok:light-dark(#000000,#ffffff);--sh:transparent;--stage:light-dark(#f2f2f2,#111111)}
