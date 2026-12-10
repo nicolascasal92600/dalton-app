@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .tabs button[aria-selected=true]{opacity:1;border-color:#fff}
 </style>
 <header class="top"><div class="wrap">
-<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 23:44</span></div>
+<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 23:49</span></div>
 <h1 id="title">Programme Dalton</h1>
 <div class="sub" id="sub">Chargement de ta séance</div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
@@ -4737,7 +4737,7 @@ function circuit(kind){
  const listHTML=cc?(C.items||[]).map(z=>`<div class="cirx">${svgA(z.a||'stand','C','cir')}<div><h3 style="margin:0">${esc(z.n||'Exercice')}</h3><div class="mut" style="font-size:13px">${z.mode==='r'?esc(String(+z.v||10))+' répétitions':esc(String(+z.v||30))+' s'}${+z.rest?' · repos '+esc(String(+z.rest))+' s':''} · ${esc(mtOf(z.a||'stand')||'—')}</div><a class="lnk" style="display:inline-flex;align-items:center;margin-top:6px;text-decoration:none;color:var(--ink)" href="${yt(z.n||'')}" target="_blank" rel="noopener noreferrer">▶ Démos vidéo</a></div></div>`).join('')+`<div class="row">${C.src&&/^https:\/\//.test(C.src)?`<a class="lnk" style="text-decoration:none;color:var(--ink);display:inline-flex;align-items:center" href="${esc(C.src)}" target="_blank" rel="noopener noreferrer">Source</a>`:''}<button class="lnk" data-act="ccedit" data-k="${kind}">Modifier le circuit</button></div>`
   :C.items.map(z=>{const c=cv(kind,z.id);const va=VA(z,c);return `<div class="cirx">${svgA(va.a,va.t,'cir',va.sp)}<div><h3 style="margin:0">${esc(z.n)}</h3><div class="mut" style="font-size:13px">${esc(mtOf(va.a))}</div><a class="lnk" style="display:inline-flex;align-items:center;margin-top:6px;text-decoration:none;color:var(--ink)" href="${yt(z.n.replace(/\s*\(.*\)/,'')+' '+z.v[c])}" target="_blank" rel="noopener noreferrer">▶ Démos vidéo</a></div></div><div class="vars">${z.v.map((t,i)=>`<button data-act="cv" data-id="${z.id}" data-i="${i}" aria-pressed="${i===c}"><small>${LV[i]}</small>${esc(t)}</button>`).join('')}</div>`}).join('');
  return `<section class="card${s.done?' cdone':''}" id="timer"><div class="clock"><div class="vizm"><div>${svgA('stand','C','mid" id="tmA',0,1)}</div><div class="bm" id="tmM">${bodyMap('stand')}</div></div><div class="lbl" id="tmL"></div><div class="mut" id="tmS"></div><div class="big" id="tmT">0:00</div><div class="tbar"><i id="tmB" style="width:0"></i></div><div class="mut" id="tmN"></div></div>
- <div class="row" style="justify-content:center"><button class="pri" data-act="tgo" id="tgo">Démarrer</button><button class="lnk" data-act="tskip">Passer</button><button class="lnk" data-act="treset">Recommencer</button></div>
+ <div class="row tctl" style="justify-content:center"><button class="pri" data-act="tgo" id="tgo">Démarrer</button><button class="lnk" data-act="tskip">Passer</button><button class="lnk" data-act="treset">Recommencer</button></div>
  ${kind==='c2'?`<div class="row" style="justify-content:center"><span class="mut">Tours au finisher</span><div class="step" style="width:150px"><button data-act="tours-" aria-label="moins">−</button><input disabled value="${s.tours||0}" aria-label="Tours"><button data-act="tours+" aria-label="plus">+</button></div></div>`:''}
  <div class="row" style="justify-content:center"><button class="chk" style="width:auto;padding:0 18px" data-act="done" aria-pressed="${!!s.done}">✓ ${s.done?'Séance faite':'Marquer comme faite'}</button></div></section>
  <section class="card">${dateRow()}<p class="rx" style="margin-top:12px">${fmt} · ≈ ${Math.round(total/60)} min au total</p>${listHTML}</section>`+noteCard(s);
@@ -5193,6 +5193,9 @@ td input,.form input,.date,.step{background:light-dark(rgba(0,0,0,.045),rgba(255
 .mbar .pri{min-height:46px!important;padding-top:8px!important;padding-bottom:8px!important;font-size:16px!important;margin-top:2px!important}
 .rest .wrap{flex-wrap:nowrap}.rest button{white-space:nowrap;padding:0 12px!important}
 .tabs button{padding:10px 14px!important}
+/* commandes du minuteur de circuit toujours visibles, au-dessus de la barre d'onglets */
+#timer .tctl{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;margin:8px -8px 0;padding:8px;border-radius:999px;background:var(--gl2,var(--bg));-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--gb,var(--line));box-shadow:var(--gs,none);flex-wrap:nowrap}
+#timer .tctl button{white-space:nowrap}
 @media (max-height:700px){#timer .vizm{grid-template-columns:140px 100px;justify-content:center}#timer .clock{padding:0}#timer .clock .big{font-size:68px!important}#timer .lbl{font-size:18px}}
 </style>
 <script>
