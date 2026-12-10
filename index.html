@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .tabs button[aria-selected=true]{opacity:1;border-color:#fff}
 </style>
 <header class="top"><div class="wrap">
-<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 22:07</span></div>
+<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 22:20</span></div>
 <h1 id="title">Programme Dalton</h1>
 <div class="sub" id="sub">Chargement de ta séance</div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
@@ -185,7 +185,7 @@ svg.anim.cir{width:96px;height:96px;background:var(--card);border:1px solid var(
 <div id="mode" class="mode" hidden role="dialog" aria-modal="true" aria-label="Séance en cours"><div class="wrap" id="modeIn"></div></div>
 <div id="pick" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Ajouter un exercice"><div class="wrap" id="pickIn"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<input type="file" id="vf" accept="video/*,image/*" hidden>
+<input type="file" id="vf" accept="video/*,image/*" hidden><input type="file" id="df" accept="application/json,.json" hidden>
 <style>.anim3{position:relative;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#2e2f32;border:1px solid var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .anim3 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
 .anim3.big{max-width:340px;margin:8px auto}.viz .anim3.big{margin:0;max-width:none}
@@ -4817,6 +4817,14 @@ function renderEx(){
 function addToPlan(id){const p=ensurePlan();if(p.includes(id)){toast('Déjà dans la séance');return}if(md&&md.ph!=='end'){p.splice(md.i+1,0,id)}else p.push(id);save('plan');const d=exDef(id);closePick();toast((d?d.n:'Exercice')+' ajouté');if(md){if(md.ph==='end'){md.i=p.indexOf(id);md.ph='work'}renderMode()}render()}
 /* ---------- progrès ---------- */
 function weighs(){const w=docs.w||{kg:{},wa:{}};return{kg:w.kg||{},wa:w.wa||{}}}
+/* ---------- export / import des données (sauvegarde hors claude.ai) ---------- */
+function sumOf(D){const ss=Object.keys(D).filter(k=>k.slice(0,2)==='s_').length;const w=D.w&&D.w.kg?Object.values(D.w.kg).filter(v=>v!=null&&v!=='').length:0;return ss+' séance'+(ss>1?'s':'')+', '+w+' pesée'+(w>1?'s':'')}
+const dataSum=()=>'Sur ce téléphone : '+sumOf(docs);
+async function dataExport(){
+ const d=today;const out={app:'programme-dalton',v:1,date:d,docs};const txt=JSON.stringify(out);const name='dalton-sauvegarde-'+d+'.json';
+ try{const file=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sauvegarde Programme Dalton'});docs._exp=d;keep();render();toast('Sauvegarde exportée');return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);docs._exp=d;keep();render();toast('Fichier téléchargé')}
+function dataRead(file){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='programme-dalton'||!o.docs||typeof o.docs!=='object'||Array.isArray(o.docs))throw 0;st.imp={docs:o.docs,date:o.date||today,sum:sumOf(o.docs)};render()}catch(e){toast('Ce fichier n\'est pas une sauvegarde Programme Dalton')}};r.onerror=()=>toast('Lecture du fichier impossible');r.readAsText(file)}
 function progress(){
  const s=S();const W=weighs();const cw=phase(today);const rate=(s.w0-s.goal)/20;
  const rows=Array.from({length:21},(_,n)=>{const d=new Date(pd(s.start).getTime()+n*7*864e5);const tgt=Math.round((s.w0-rate*n)*10)/10;const kg=W.kg[n];const g=kg!=null&&kg!==''?Math.round((kg-tgt)*10)/10:null;
@@ -4831,7 +4839,11 @@ function progress(){
  <div class="scroll"><table><thead><tr><th>Sem.</th><th>Lundi</th><th class="num">Cible</th><th class="num">Poids</th><th class="num">Taille (cm)</th><th class="num">Écart</th></tr></thead><tbody>${rows}</tbody></table></div></section>
  ${bilan()}${evolCard()}
  <section class="card"><h3>Dernières séances</h3>${hist}</section>
- <section class="card"><h3>Réglages</h3><div class="form"><label>Début du programme<input type="date" data-f="start" value="${esc(s.start)}"></label><label>Poids de départ (kg)<input inputmode="decimal" data-f="w0" value="${esc(num(s.w0))}"></label><label>Objectif (kg)<input inputmode="decimal" data-f="goal" value="${esc(num(s.goal))}"></label></div></section>`;
+ <section class="card"><h3>Réglages</h3><div class="form"><label>Début du programme<input type="date" data-f="start" value="${esc(s.start)}"></label><label>Poids de départ (kg)<input inputmode="decimal" data-f="w0" value="${esc(num(s.w0))}"></label><label>Objectif (kg)<input inputmode="decimal" data-f="goal" value="${esc(num(s.goal))}"></label></div></section>
+ <section class="card"><h3>Sauvegarde de tes données</h3><p class="mut" style="margin:0 0 8px;font-size:14px">Tes séances, pesées et réglages ne sont que sur ce téléphone. Exporte-les dans un fichier (à mettre dans Fichiers ou iCloud), surtout avant de réinstaller l'app. Tu les remets ensuite avec « Importer ».</p>
+ <p class="mut" style="margin:0 0 8px;font-size:13px">${esc(dataSum())}${docs._exp?' · dernier export : '+esc(fr(docs._exp)):''}</p>
+ <div class="row"><button class="pri" data-act="dexp">Exporter mes données</button><button class="lnk" data-act="dimp">Importer un fichier</button></div>
+ ${st.imp?`<div class="tgt"><b>Remplacer les données de ce téléphone ?</b><span>Fichier du ${esc(fr(st.imp.date))} : ${esc(st.imp.sum)}. Ce qui est sur ce téléphone sera remplacé.</span><div class="row" style="margin-top:6px"><button class="pri" data-act="dimpok">Oui, remplacer</button><button class="lnk" data-act="dimpx">Annuler</button></div></div>`:''}</section>`;
 }
 function evol(){const M={};for(const k in docs){if(k.slice(0,2)!=='s_')continue;const d=docs[k];for(const id in (d.ex||{})){const e=d.ex[id];const def=exDef(id);if(!def||!e.sets)continue;const vi=Math.min(e.v||0,def.v.length-1);const V=def.v[vi];if(V.nk)continue;let b=0;e.sets.forEach(z=>{if(z.ok)b=Math.max(b,e1(+z.kg||0,z.r))});if(!b)continue;const key=id+'_'+vi;(M[key]=M[key]||{n:def.n,vn:V.n,pts:[]}).pts.push([d.date,b])}}
  return Object.values(M).map(o=>{o.pts.sort((a,b)=>a[0].localeCompare(b[0]));return o})}
@@ -4917,6 +4929,10 @@ document.addEventListener('click',e=>{
  if(a==='ccdel'){if(!st.cdarm){st.cdarm=true;renderPick();return}const id=pk.cc.id;if(docs[id]){docs[id].del=true;save(id)}const W=ensureWeek();for(const d in W)W[d]=W[d].filter(z=>z!==id);save('week');st.si=0;closePick();render();toast('Circuit supprimé');return}
  if(a==='mopen'){openMode(b.dataset.i!=null?+b.dataset.i:null);return}
  if(a==='mclose'){closeMode();return}
+ if(a==='dexp'){dataExport();return}
+ if(a==='dimp'){const f=$('#df');f.value='';f.click();return}
+ if(a==='dimpx'){st.imp=null;render();return}
+ if(a==='dimpok'){if(!st.imp)return;docs=st.imp.docs;st.imp=null;keep();for(const k in docs)if(docs[k]&&typeof docs[k]==='object'&&!Array.isArray(docs[k]))save(k);render();toast('Données importées');return}
  if(a==='vup'){st.vk=b.dataset.k;const f=$('#vf');f.value='';f.click();return}
  if(a==='vtog'){st.sch=!st.sch;renderMode();return}
  if(a==='vdel'){const k=b.dataset.k;if(st.varm!==k){st.varm=k;renderMode();return}st.varm=null;const vd=docs.vid&&docs.vid[k];if(vd){delete docs.vid[k];save('vid');if(AS)AS.delete(vd.id).catch(()=>{})}renderMode();toast('Vidéo retirée');return}
@@ -4958,6 +4974,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pk.open)closePic
 const pn=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.id==='df'){const file=t.files&&t.files[0];if(file)dataRead(file);return}
  if(t.id==='vf'){const file=t.files&&t.files[0];if(!file||!AS||!st.vk)return;if(file.size>32*1024*1024){toast('Fichier trop lourd (32 Mo max) : coupe la vidéo à quelques secondes');return}const k=st.vk;toast('Envoi en cours…');
   AS.upload(file).then(r=>{docs.vid=docs.vid||{};const old=docs.vid[k];docs.vid[k]={id:r.id,ct:r.contentType||file.type};save('vid');if(old&&old.id&&AS)AS.delete(old.id).catch(()=>{});st.sch=false;renderMode();toast('Vidéo ajoutée')}).catch(()=>toast('L\'envoi a échoué, réessaie'));return}
  const f=t.dataset&&t.dataset.f;if(!f)return;
