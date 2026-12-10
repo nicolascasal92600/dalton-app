@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d7261e" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dalton">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Dalton">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <title>Programme Dalton</title>
 <meta name="claude:search" content="Application d'entraînement personnelle inspirée de la préparation de Dalton dans Road House. On lance la séance du jour en mode pas à pas : chaque exercice s'affiche avec une animation du mouvement, une planche anatomique face et dos des muscles travaillés, des liens vers des démos vidéo et la possibilité d'ajouter sa propre vidéo, trois variantes (haltères, machine, poulie, kettlebell, poids du corps), la saisie des charges et répétitions, puis un écran de repos chronométré. On compose sa semaine en ajoutant des séances à chaque jour (onglets sous les jours), on crée ses propres circuits chronométrés, l'app calcule une charge et des répétitions cibles à partir de l'historique et fait un bilan après deux semaines. On ajoute ses propres exercices par groupe musculaire (abdos, pecs, bras, dos, épaules, jambes), on suit son poids chaque semaine et ses cibles nutritionnelles. Ressemble à un carnet de musculation type Strong ou Hevy, dans un style d'affiche de combat rouge.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: un coach de salle direct, carnet d'entraînement sans fioritures
 IDEA: l'affiche de combat — bande rouge pleine largeur, chiffres massifs
@@ -4913,5 +4913,43 @@ html,body{background:var(--page)}
 .card:not(.ed) .exr .ord{display:none}.card:not(.ed) .exr{grid-template-columns:48px minmax(0,1fr) auto}
 .anim3,.thumb{border-color:light-dark(var(--line),#2a2c31)}
 .mode,.sheet{background:var(--page)}
+</style>
+<style id="theme-suisse">
+/* ---- Thème Suisse : grille, Archivo, un seul accent orange. Surcouche CSS, aucune modif du JS ni des animations ---- */
+:root{--bg:light-dark(#ffffff,#000000);--page:var(--bg);--card:transparent;--ink:light-dark(#000000,#ffffff);--mut:light-dark(#5c5c5c,#a6a6a6);--line:light-dark(#d9d9d9,#2e2e2e);--rule:light-dark(#000000,#ffffff);--red:light-dark(#ff4f00,#ff5a1f);--redk:light-dark(#c23b00,#ff7a45);--ok:light-dark(#000000,#ffffff);--sh:transparent;--stage:light-dark(#f2f2f2,#111111)}
+html,body{background:var(--bg)}
+body,button,input,select,textarea{font-family:Archivo,Helvetica,Arial,sans-serif}
+h1,h2,h3,.big,.mset,.sum b{font-family:Archivo,Helvetica,Arial,sans-serif!important;letter-spacing:-.035em;font-weight:800}
+.top{background:var(--bg);color:var(--ink);border:0;padding-top:calc(14px + env(safe-area-inset-top))}
+.top h1{color:var(--ink);font-size:40px;line-height:.95;font-weight:800;letter-spacing:-.045em}
+.sub{opacity:1;color:var(--mut);font-size:14px}.meta{color:var(--mut);font-weight:400}
+.bar{height:3px;border-radius:0;background:var(--line)}.bar i{background:var(--red)}
+.tabs button{color:var(--mut);opacity:1;font-weight:400;border:0;padding:8px 18px 8px 0}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:800}.tabs button[aria-selected=true]::after{content:".";color:var(--red)}
+.days{gap:0;border-top:3px solid var(--rule);padding-top:6px}
+.days button,.days button[aria-pressed=true]{background:transparent;border:0;box-shadow:none;border-radius:0;text-align:left;color:var(--mut);padding:4px 0}
+.days button b{font-weight:400;color:var(--mut)}
+.days button[aria-pressed=true]{color:var(--red)}.days button[aria-pressed=true] b{color:var(--ink);font-weight:800}
+.days button.today{box-shadow:inset 0 -3px 0 var(--red)}
+.stabs{border-bottom:0}.stabs button{border-radius:0}
+.card{background:transparent;border:0;border-top:3px solid var(--rule);border-radius:0;box-shadow:none;padding:12px 0 6px;margin:18px 0}
+.card h2{font-size:34px}.card h3{font-size:20px}
+.sum b{font-size:40px;font-weight:300;letter-spacing:-.05em}
+.exr,.pi{border-bottom:1px solid var(--rule)}
+.exn small{color:var(--red);font-weight:700}
+.thumb,svg.anim.big,svg.anim.mid,.viz .bm{border-radius:0;border:0;background:var(--stage)}
+.anim3,.anim3.big,.anim3.mid{border-radius:0;border:0}
+.pri{background:var(--red);color:#000;border-radius:0;font-weight:800;letter-spacing:-.02em;text-align:left}
+.lnk,.date,.step,.chk,textarea,.form input,.cust,.cust select,.vars button,.gt button,.ord button,.actl button,td input{border-radius:0;border-color:var(--rule)}
+.vars button[aria-pressed=true],.ord button.arm{background:var(--red);border-color:var(--red);color:#000}.vars button[aria-pressed=true] small{color:#000}
+.gt button[aria-pressed=true],.actl.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chk[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#000}
+.tag,.tag2{border-radius:0;color:#000;background:var(--red)}
+.clock .big,.mrest .big{font-weight:200;letter-spacing:-.06em}
+.clock .w{color:var(--red)}.clock .r,.mrest .big{color:var(--ink)}
+.tbar{border-radius:0;height:4px}.tbar i{background:var(--red)}
+.rest{background:var(--red);color:#000;box-shadow:none}.rest button{border-radius:0}.rest .tb{background:#000}
+.mk.p{background:var(--red)}
+
 </style>
 </body></html>
