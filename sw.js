@@ -2,7 +2,7 @@
    Page et fichiers de l'app : réseau d'abord (pour recevoir les mises à jour), cache si pas de réseau.
    Polices Google : cache d'abord.
    Règle de sûreté : on renvoie toujours une vraie réponse (jamais de redirection ni de vide), sinon Safari affiche un écran blanc. */
-const C = 'dalton-v3';
+const C = 'dalton-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok && !r.redirected ? c.put(u, r) : null).catch(() => null)))).then(() => self.skipWaiting()));
