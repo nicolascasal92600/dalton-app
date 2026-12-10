@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .tabs button[aria-selected=true]{opacity:1;border-color:#fff}
 </style>
 <header class="top"><div class="wrap">
-<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 22:20</span></div>
+<div class="meta"><span id="meta">Programme Dalton</span><span id="sync">Connexion…</span><span id="ver" hidden>10/12 22:43</span></div>
 <h1 id="title">Programme Dalton</h1>
 <div class="sub" id="sub">Chargement de ta séance</div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
@@ -4225,7 +4225,7 @@ const POSE={
  carry:{both:1,m:['fa','fa2','core'],mt:'Avant-bras, trapèzes, gainage',w:[1,1],L:['Petits pas, épaules basses','Gaine'],A:x(ST,{k:[110,142],a:[116,178],k2:[92,142],a2:[86,178],e2:[98,82],w2:[96,106]}),B:{k:[92,142],a:[86,178],k2:[110,142],a2:[116,178]},per:1300},
  carry1:{m:['fa','core'],mt:'Obliques, avant-bras',w:[1,1],L:['Épaules à l\'horizontale','Gaine'],A:x(ST,{k:[110,142],a:[116,178],k2:[92,142],a2:[86,178]}),B:{k:[92,142],a:[86,178],k2:[110,142],a2:[116,178]},per:1300},
  sled:{pr:PR.sled,m:['th'],mt:'Jambes, cardio',w:[1,1],L:['Pousse jambe droite','Pousse jambe gauche'],A:{h:[140,62],s:[128,74],p:[96,108],k:[114,140],a:[100,178],k2:[82,146],a2:[64,178],e:[146,86],w:[162,98],e2:[146,86],w2:[162,98]},B:{k:[84,146],a:[66,178],k2:[116,138],a2:[104,178]},per:1300},
- bike:{pr:PR.bike,m:['th'],mt:'Quadriceps, fessiers, cardio',L:['Pousse la pédale','Tire vers l\'arrière','Remonte le genou','Relance'],A:{h:[124,50],s:[114,72],p:[96,112],e:[130,86],w:[144,94],k:[130,100],a:[122,135],k2:[128,129],a2:[122,165]},F:[{},{k:[132,114],a:[137,150],k2:[130,123],a2:[107,150]},{k:[128,129],a:[122,165],k2:[130,100],a2:[122,135]},{k:[130,123],a:[107,150],k2:[132,114],a2:[137,150]}],per:1000},
+ bike:{pr:PR.bike,m:['th'],mt:'Quadriceps, fessiers, cardio',L:['Pousse la pédale','Tire vers l\'arrière','Remonte le genou','Relance'],A:{h:[124,50],s:[114,72],p:[96,112],e:[130,86],w:[144,94],k:[130,100],a:[122,135],k2:[128,129],a2:[122,165]},F:[{},{k:[132,114],a:[137,150],k2:[130,123],a2:[107,150]},{k:[128,129],a:[122,165],k2:[130,100],a2:[122,135]},{k:[130,123],a:[107,150],k2:[132,114],a2:[137,150]}],per:1500},
  rower:{pr:PR.rail,an:[178,150],m:['th','back'],mt:'Jambes, dos, cardio',w:[1,1.3],L:['Pousse les jambes puis tire','Reviens'],A:{h:[126,100],s:[118,118],p:[100,158],k:[124,128],a:[146,166],e:[134,136],w:[148,140]},B:{h:[82,100],s:[88,118],k:[134,150],a:[168,166],e:[86,142],w:[108,140]},per:2200},
  climb:{pr:PR.wall,fx:1,m:['ua','back'],mt:'Dos, avant-bras, jambes',w:[1,1],L:['Main droite en haut','Main gauche en haut'],A:{h:[122,40],s:[120,62],p:[118,110],e:[130,40],w:[144,20],e2:[128,82],w2:[144,96],k:[134,134],a:[146,156],k2:[124,150],a2:[146,176]},B:{e:[128,82],w:[144,96],e2:[130,40],w2:[144,20],k:[124,150],a:[146,176],k2:[134,134],a2:[146,156]},per:2400},
  box:{m:['ua'],mt:'Épaules, cardio',w:[1,1],L:['Jab','Garde'],A:{h:[100,36],s:[100,58],p:[100,106],k:[110,142],a:[116,178],k2:[90,142],a2:[84,178],e:[112,84],w:[118,66],e2:[106,88],w2:[112,70]},B:{e:[126,60],w:[156,58]},per:1400},
@@ -4671,7 +4671,7 @@ function target(def,vi,V,lo,hi,n,ph,u){
 function view(def){
  const{ph}=phase(st.date);const s=sess()&&sess().ex&&sess().ex[def.id];
  const vi=Math.min(def.v.length-1,s&&s.v!=null?s.v:pref(def.id));const V=def.v[vi];
- if(def.cd){const min=def.cd.min[ph];const u=def.u;const p=prev(def.id,vi);const tg=cdTarget(def,vi,min);let sets=s&&s.sets;if(!sets)sets=[{kg:0,r:tg.r,min,ok:false}];return{vi,V,rx:min+' min',lo:0,hi:0,rest:30,p,tg,sets,u,cd:min}}
+ if(def.cd){const min=def.cd.min[ph];const u=def.u;const p=prev(def.id,vi);const tg=cdTarget(def,vi,min);let sets=s&&s.sets;if(!sets)sets=[{kg:0,r:tg.r,min,ok:false}];return{vi,V,rx:min+' min',lo:0,hi:0,rest:s&&s.rest?s.rest:90,p,tg,sets,u,cd:min}}
  const rx=V.rx||def.rx[ph];const[nS,rr]=rx.split('×');const lo=+String(rr).split('-')[0],hi=+String(rr).split('-').pop();
  const rest=s&&s.rest?s.rest:(def.rest||(ph===2&&def.big?150:[75,75,60,90][ph]));const u=V.u||def.u||'reps';
  const p=prev(def.id,vi);const tg=target(def,vi,V,lo,hi,+nS,ph,u);let sets=s&&s.sets;
@@ -4777,9 +4777,9 @@ function renderMode(){
  const last=v.p?`Dernière fois (${fr(v.p.date)}) : `+v.p.sets.map(z=>(V.nk?'':num(z.kg)+' kg × ')+z.r).join(' · '):'';
  const done=v.sets.map((z,k)=>z.ok?`<div><span>Série ${k+1} : ${V.nk?'':num(z.kg)+' kg × '}${z.r} ${esc(v.u)}</span><button class="lnk" data-act="unok" data-ex="${def.id}" data-j="${k}">Corriger</button></div>`:'').join('');
  box.innerHTML=top+`<span class="tag2">${G[def.g]}</span><h2 class="mh">${esc(def.n)}</h2>${varChips(def,v.vi)}${vizBlock(def,v)}${techHTML(V.a,V)}
- ${j>=0?`<div class="mset">Série ${j+1} / ${v.sets.length}</div><div class="rx">${v.cd?`${v.cd} min · FC ${fcz(def.cd.z)}`:`Objectif ${esc(v.rx)} ${esc(v.u)} · repos ${mmss(v.rest)}`}</div><div class="tgt"><b>Objectif du jour : ${v.cd?(v.tg.first?`${v.cd} min à ${fcz(def.cd.z)}`:`${v.tg.r} ${esc(v.u)} en ${v.cd} min`):`${V.nk?'':num(v.tg.kg)+' kg × '}${v.tg.r} ${esc(v.u)}`}</b><span>${esc(v.tg.why)}</span></div><p class="last mut">${esc(last)}</p>
+ ${j>=0?`<div class="mset">Série ${j+1} / ${v.sets.length}</div><div class="rx">${v.cd?`${v.cd} min · FC ${fcz(def.cd.z)}`:`Objectif ${esc(v.rx)} ${esc(v.u)} · repos ${mmss(v.rest)}`}</div>${v.cd?cdClock(def,v):''}<div class="tgt"><b>Objectif du jour : ${v.cd?(v.tg.first?`${v.cd} min à ${fcz(def.cd.z)}`:`${v.tg.r} ${esc(v.u)} en ${v.cd} min`):`${V.nk?'':num(v.tg.kg)+' kg × '}${v.tg.r} ${esc(v.u)}`}</b><span>${esc(v.tg.why)}</span></div><p class="last mut">${esc(last)}</p>
  <div class="bigstep">${V.nk?'':`<label>${kl}${step('kg',def.id,j,num(v.sets[j].kg),kl,'kg')}</label>`}<label>${esc(v.u)}${step('r',def.id,j,v.sets[j].r,v.u,'r')}</label></div>
- <button class="pri wide" data-act="mok" data-ex="${def.id}" data-j="${j}">✓ Série faite</button>`:`<div class="mset">Exercice terminé</div><button class="pri wide" data-act="mnext">${md.i<L.length-1?'Exercice suivant →':'Terminer la séance'}</button>`}
+ <button class="pri wide" data-act="mok" data-ex="${def.id}" data-j="${j}">${v.cd?'✓ Valider et lancer le repos':'✓ Série faite'}</button>`:`<div class="mset">Exercice terminé</div><button class="pri wide" data-act="mnext">${md.i<L.length-1?'Exercice suivant →':'Terminer la séance'}</button>`}
  ${done?`<div class="dl">${done}</div>`:''}
  <div class="row"><button class="lnk" data-act="mprev"${md.i===0?' disabled':''}>← Précédent</button><button class="lnk" data-act="add" data-ex="${def.id}">+ Série</button><button class="lnk" data-act="del" data-ex="${def.id}">− Série</button><button class="lnk" data-act="mnext">${md.i<L.length-1?'Suivant →':'Fin'}</button></div>
  <div class="row"><span class="mut">Repos entre les séries</span><span class="sp"></span><div class="step restset"><button data-act="rs-" data-ex="${def.id}" aria-label="moins de repos">−</button><input value="${mmss(v.rest)}" disabled aria-label="Temps de repos"><button data-act="rs+" data-ex="${def.id}" aria-label="plus de repos">+</button></div></div>`;
@@ -4897,6 +4897,14 @@ function soft(){if(typing()){pending=true;return}render()}
 document.addEventListener('focusout',()=>{if(pending){pending=false;setTimeout(()=>{if(!typing())render();else pending=true},0)}});
 let ac=null;function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 function beep(f,d){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}catch(e){}try{navigator.vibrate&&navigator.vibrate(d>.3?400:80)}catch(e){}}
+/* chrono du cardio machine : vrai compte à rebours de la durée prévue, puis repos */
+const cdLeft=()=>!md||!md.cdt?0:md.cdt.end?Math.max(0,(md.cdt.end-Date.now())/1000):md.cdt.left;
+function cdClock(def,v){if(!md.cdt||md.cdt.k!==def.id||md.cdt.min!==v.cd)md.cdt={k:def.id,min:v.cd,left:v.cd*60,end:0,lb:0};const c=md.cdt,L=cdLeft(),run=!!c.end,fin=L<=0;
+ return `<div class="clock"><div class="big ${fin?'r':'w'}" id="cdT" style="font-variant-numeric:tabular-nums">${fin?'Fini':mmss(L)}</div><div class="mut" id="cdS">${fin?'Note le chiffre de la machine, puis valide pour lancer le repos':run?'En cours, garde ta zone de FC':L<c.min*60?'En pause':'Lance le chrono quand tu commences à pédaler'}</div>
+ <div class="row" style="justify-content:center">${fin?'':`<button class="pri" data-act="${run?'cdpause':'cdgo'}">${run?'Pause':L<c.min*60?'Reprendre':'▶ Démarrer le chrono'}</button>`}${L<c.min*60?'<button class="lnk" data-act="cdreset">Recommencer</button>':''}</div></div>`}
+setInterval(()=>{if(!md||!md.cdt||!md.cdt.end)return;const L=cdLeft();const t=$('#cdT');if(t)t.textContent=mmss(L);
+ if(L<=3.2&&L>0&&Math.ceil(L)!==md.cdt.lb){md.cdt.lb=Math.ceil(L);beep(660,.08)}
+ if(L<=0){md.cdt.end=0;md.cdt.left=0;beep(880,.6);setTimeout(()=>beep(880,.6),700);renderMode()}},250);
 /* repos */
 const rs={end:0,tot:0,id:0,lb:0};
 function restStart(sec,l){audio();rs.tot=sec;rs.end=Date.now()+sec*1000;$('#restL').textContent='Repos · '+l;if(!md)$('#rest').classList.add('on');clearInterval(rs.id);rs.id=setInterval(restTick,200);restTick()}
@@ -4942,7 +4950,10 @@ document.addEventListener('click',e=>{
  if(a==='av3'){AV.view=b.dataset.k;avSave();const VW=USE3D&&C3D.get();if(VW)VW.setView(AV.view);document.querySelectorAll('[data-act=av3]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===AV.view));return}
  if(a==='mprev'){md.i=Math.max(0,md.i-1);md.ph='work';renderMode();$('#mode').scrollTop=0;return}
  if(a==='mnext'){const L=list();if(md.i>=L.length-1)md.ph='end';else{md.i++;md.ph='work'}renderMode();$('#mode').scrollTop=0;return}
- if(a==='mok'){const def=exOf(b);const s=mat(def);s.sets[j].ok=true;save(sk());const L=list();const more=s.sets.some(z=>!z.ok);
+ if(a==='cdgo'){if(!md||!md.cdt)return;audio();md.cdt.end=Date.now()+md.cdt.left*1000;renderMode();return}
+ if(a==='cdpause'){if(!md||!md.cdt)return;md.cdt.left=cdLeft();md.cdt.end=0;renderMode();return}
+ if(a==='cdreset'){if(!md||!md.cdt)return;md.cdt.left=md.cdt.min*60;md.cdt.end=0;md.cdt.lb=0;renderMode();return}
+ if(a==='mok'){if(md&&md.cdt)md.cdt.end=0;const def=exOf(b);const s=mat(def);s.sets[j].ok=true;save(sk());const L=list();const more=s.sets.some(z=>!z.ok);
   if(!more&&md.i>=L.length-1){md.ph='end';beep(880,.5);render();return}
   md.after=more?md.i:md.i+1;md.ph='rest';restStart(s.rest,def.n);render();$('#mode').scrollTop=0;return}
  if(a==='unok'){const s=mat(exOf(b));s.sets[j].ok=false;save(sk());render();return}
